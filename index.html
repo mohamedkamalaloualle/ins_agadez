@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>INS Direction Régionale d'Agadez</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 0;
+            background: #f4f4f4;
+        }
+
+        header {
+            background: #006400;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            height: 200px;
+        }
+
+        .header-text {
+            flex: 10;
+            text-align: center;
+        }
+
+        nav {
+            background: #006400;
+            padding: 10px;
+        }
+
+            nav button {
+                background: none;
+                border: none;
+                color: #ff6a00;
+                margin: 10px;
+                font-size: 16px;
+                cursor: pointer;
+            }
+
+                nav button:hover {
+                    color: #00c3ff;
+                }
+
+        .section {
+            display: none;
+            padding: 20px;
+        }
+
+        .active {
+            display: block;
+        }
+
+        .card {
+            margin: 15px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            background: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <!-- LOGO GAUCHE -->
+        <img src="armoirie.png" class="logo">
+
+        <!-- TEXTE CENTRE -->
+        <div class="header-text">
+            <h2>Institut National de la Statistique</h2>
+            <p>Direction Régionale d'Agadez</p>
+        </div>
+
+        <!-- LOGO DROITE -->
+        <img src="logo_ins.png" class="logo">
+
+    </header>
+
+    <nav>
+        <button onclick="showSection('accueil')">Accueil</button>
+        <button onclick="showSection('apropos')">A propos</button>
+        <button onclick="showSection('mission')">Missions</button>
+        <button onclick="showSection('publication')">Publication</button>
+        <button onclick="showSection('actualite')">Actualité</button>
+        <button onclick="showSection('contact')">Contact</button>
+        <button onclick="loginAdmin()">Administration</button>
+    </nav>
+
+    <!-- SECTIONS -->
+
+    <div id="accueil" class="section active">
+        <h2>Accueil</h2>
+        <p>Bienvenue sur le site de la Direction Régionale de l’Institut National de la Statistique d’Agadez.</p>
+        <img id="slider" src="image1.jpg" style="width: 38%; height: 800px; object-fit: cover; border-radius: 5px; ">
+    </div>
+
+    <div id="apropos" class="section">
+        <h2>À propos</h2>
+        <p>.Collecte, traitement et diffusion des données statistiques.</p>
+    </div>
+
+    <div id="mission" class="section">
+        <h2>Missions</h2>
+        <p>.Production des données</p>
+        <p>.Coordination statistique</p>
+        <p>.Diffusion de données Statistiques</p>
+    </div>
+
+    <div id="publication" class="section">
+        <h2>Publications</h2>
+        <div id="listePublications"></div>
+    </div>
+
+    <div id="actualite" class="section">
+        <h2>Actualités</h2>
+        <div id="listeActualites"></div>
+    </div>
+
+    <div id="contact" class="section">
+        <h2>Contact</h2>
+
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3815.8433002601923!2d7.989632275155807!3d16.98225648383759!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1198310f9ba81d4b%3A0x60494a9d0df16a54!2sDIRECTION%20R%C3%A9gionale%20de%20l&#39;INS%20d&#39;Agadez!5e0!3m2!1sfr!2sne!4v1774661767112!5m2!1sfr!2sne"
+                width="100%"
+                height="400"
+                style="border:0;"
+                allowfullscreen=""
+                loading="lazy">
+        </iframe>
+
+        <p>📞 +227 20 44 09 14</p>
+        <p>📧 agadez@ins.ne</p>
+    </div>
+
+    <div id="admin" class="section">
+        <h2>Administration</h2>
+
+        <!-- ACTUALITE -->
+        <h3>Actualité</h3>
+        <input type="text" id="titreActu" placeholder="Titre"><br><br>
+        <textarea id="contenuActu" placeholder="Contenu"></textarea><br><br>
+        <input type="file" id="imageActu"><br><br>
+        <button onclick="ajouterActualite()">Publier</button>
+
+        <hr>
+
+        <!-- PUBLICATION -->
+        <h3>Publication PDF</h3>
+        <input type="text" id="titrePub" placeholder="Titre"><br><br>
+        <textarea id="contenuPub" placeholder="Contenu"></textarea><br><br>
+        <input type="file" id="fichierPub" accept="application/pdf"><br><br>
+        <button onclick="ajouterPublication()">Publier</button>
+
+        <hr>
+
+        <!-- ORDRE DE MISSION -->
+        <h3>📄 Générer Ordre de Mission Officiel</h3>
+
+        <input id="num" placeholder="Numéro"><br><br>
+        <input id="dateVille" placeholder="Ex: Agadez, le 01/01/2026"><br><br>
+
+        <input id="nom" placeholder="Nom"><br><br>
+        <input id="prenom" placeholder="Prénom"><br><br>
+        <input id="objet" placeholder="Objet de mission"><br><br>
+        <input id="fonction" placeholder="Fonction"><br><br>
+        <input id="destination" placeholder="Destination"><br><br>
+        <input id="depart" placeholder="Date départ"><br><br>
+        <input id="retour" placeholder="Date retour"><br><br>
+        <input id="transport" placeholder="Moyen de transport"><br><br>
+        <input id="chauffeur" placeholder="Chauffeur"><br><br>
+        <input id="accompagne" placeholder="Accompagné"><br><br>
+
+        <button onclick="genererOrdre()">Générer</button>
+        <button onclick="imprimer()">🖨️ Imprimer</button>
+
+        <hr>
+
+        <div id="ordreMission"></div>
+        <div id="qrcode"></div>
+    </div>
+
+    <script>
+
+        // MENU + MOT DE PASSE
+        function loginAdmin() {
+            let password = prompt("Mot de passe :");
+
+            if (password === "1234") {
+                showSection('admin');
+            } else {
+                alert("Accès refusé");
+            }
+        }
+
+        function showSection(id) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+        }
+
+        // ACTUALITES
+        function ajouterActualite() {
+            let titre = titreActu.value;
+            let contenu = contenuActu.value;
+            let file = imageActu.files[0];
+
+            if (!file) return sauvegarderActu(titre, contenu, "");
+
+            let reader = new FileReader();
+            reader.onload = () => sauvegarderActu(titre, contenu, reader.result);
+            reader.readAsDataURL(file);
+        }
+
+        function sauvegarderActu(titre, contenu, image) {
+            let data = JSON.parse(localStorage.getItem("actu")) || [];
+            data.push({ titre, contenu, image });
+            localStorage.setItem("actu", JSON.stringify(data));
+            afficherActualites();
+        }
+
+        function afficherActualites() {
+            let list = document.getElementById("listeActualites");
+            list.innerHTML = "";
+
+            let data = JSON.parse(localStorage.getItem("actu")) || [];
+
+            data.forEach(a => {
+                list.innerHTML += `
+                    <div class="card">
+                        ${a.image ? `<img src="${a.image}" width="200">` : ""}
+                        <h3>${a.titre}</h3>
+                        <p>${a.contenu}</p>
+                    </div>`;
+            });
+        }
+
+        // PUBLICATIONS PDF
+        function ajouterPublication() {
+            let titre = titrePub.value;
+            let contenu = contenuPub.value;
+            let file = fichierPub.files[0];
+
+            if (!file) return alert("Choisir un PDF");
+
+            let reader = new FileReader();
+            reader.onload = () => sauvegarderPub(titre, contenu, reader.result);
+            reader.readAsDataURL(file);
+        }
+
+        function sauvegarderPub(titre, contenu, fichier) {
+            let data = JSON.parse(localStorage.getItem("pub")) || [];
+            data.push({ titre, contenu, fichier });
+            localStorage.setItem("pub", JSON.stringify(data));
+            afficherPublications();
+        }
+
+        function afficherPublications() {
+            let list = document.getElementById("listePublications");
+            list.innerHTML = "";
+
+            let data = JSON.parse(localStorage.getItem("pub")) || [];
+
+            data.forEach(p => {
+                list.innerHTML += `
+                    <div class="card">
+                        <h3>${p.titre}</h3>
+                        <p>${p.contenu}</p>
+                        <a href="${p.fichier}" target="_blank">📄 Ouvrir PDF</a>
+                    </div>`;
+            });
+        }
+
+        // CHARGEMENT
+        window.onload = () => {
+            afficherActualites();
+            afficherPublications();
+        };
+        let images = ["images1.jpg", "image1.jpg", "images2.jpg", "image2.jpg", "images3.jpg", "image3.jpg", "images4.jpg", "image4.jpg", "images5.jpg", "image5.jpg", "images6.jpg", "images7.jpg", "images8.jpg", "images9.jpg", "images10.jpg"];
+        let index = 0;
+
+        setInterval(() => {
+            index = (index + 1) % images.length;
+            document.getElementById("slider").src = images[index];
+        }, 3000);
+        function genererOrdre() {
+
+            let url = "ordremission.html?" +
+                "num=" + encodeURIComponent(num.value) +
+                "&dateVille=" + encodeURIComponent(dateVille.value) +
+                "&nom=" + encodeURIComponent(nom.value) +
+                "&prenom=" + encodeURIComponent(prenom.value) +
+                "&objet=" + encodeURIComponent(objet.value) +
+                "&fonction=" + encodeURIComponent(fonction.value) +
+                "&destination=" + encodeURIComponent(destination.value) +
+                "&depart=" + encodeURIComponent(depart.value) +
+                "&retour=" + encodeURIComponent(retour.value) +
+                "&transport=" + encodeURIComponent(transport.value) +
+                "&chauffeur=" + encodeURIComponent(chauffeur.value) +
+                "&accompagne=" + encodeURIComponent(accompagne.value);
+
+            document.getElementById("ordreMission").innerHTML = `
+        <h3>✅ Ordre généré</h3>
+        <a href="${url}" target="_blank">👉 Voir l'ordre de mission</a>
+    `;
+
+            document.getElementById("qrcode").innerHTML = "";
+
+            new QRCode(document.getElementById("qrcode"), {
+                text: url,
+                width: 150,
+                height: 150
+            });
+        }
+    </script>
+
+</body>
+</html>
+
